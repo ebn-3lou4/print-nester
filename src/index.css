@@ -1,0 +1,92 @@
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;900&family=Tajawal:wght@400;500;700;900&display=swap');
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 222 47% 6%;
+    --foreground: 216 40% 92%;
+    --card: 220 35% 13%;
+    --card-foreground: 216 40% 92%;
+    --popover: 220 35% 13%;
+    --popover-foreground: 216 40% 92%;
+    --primary: 217 91% 60%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 220 30% 18%;
+    --secondary-foreground: 216 40% 92%;
+    --muted: 220 20% 16%;
+    --muted-foreground: 218 20% 55%;
+    --accent: 217 91% 60%;
+    --accent-foreground: 0 0% 100%;
+    --destructive: 0 72% 65%;
+    --destructive-foreground: 0 0% 100%;
+    --success: 142 71% 45%;
+    --success-foreground: 0 0% 100%;
+    --warning: 38 92% 50%;
+    --warning-foreground: 0 0% 100%;
+    --border: 220 30% 22%;
+    --input: 220 30% 12%;
+    --ring: 217 91% 60%;
+    --radius: 0.625rem;
+    --font-display: 'Tajawal', sans-serif;
+    --font-body: 'Cairo', sans-serif;
+  }
+}
+
+/* Light theme variables */
+.theme-light {
+  --background: 0 0% 100%;
+  --foreground: 220 30% 10%;
+  --card: 210 20% 98%;
+  --card-foreground: 220 30% 10%;
+  --popover: 210 20% 98%;
+  --popover-foreground: 220 30% 10%;
+  --primary: 217 91% 60%;
+  --primary-foreground: 0 0% 100%;
+  --muted: 220 10% 90%;
+  --muted-foreground: 220 20% 55%;
+  --border: 220 30% 90%;
+  --input: 220 30% 98%;
+}
+
+/* High contrast theme */
+.high-contrast {
+  --background: 0 0% 0%;
+  --foreground: 0 0% 100%;
+  --card: 0 0% 0%;
+  --card-foreground: 0 0% 100%;
+  --primary: 0 0% 100%;
+  --primary-foreground: 0 0% 0%;
+  --muted: 0 0% 10%;
+  --muted-foreground: 0 0% 80%;
+  --border: 0 0% 100%;
+  --input: 0 0% 0%;
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-family: var(--font-body);
+  }
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: hsl(var(--border));
+    border-radius: 3px;
+  }
+}
+
+@layer utilities {
+  .font-display {
+    font-family: var(--font-display);
+  }
+}
